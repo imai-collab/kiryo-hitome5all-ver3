@@ -1,8 +1,9 @@
 [
   {
-    "id": "1783255533773",
-    "title": "©kiryoアプリ　ひと目の詰み筋５手詰① (2026/7/5)",
-    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰①",
+    "id": "1798375456512",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰①+ (2026/12/27)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰①+",
+    "clearUrl": "https://ais-pre-x5hnwaz6bcxstyuj6qxrfz-87151204104.asia-northeast1.run.app/complete?book=01",
     "problems": [
       {
         "id": 1,
@@ -3355,12 +3356,13 @@
         ]
       }
     ],
-    "timestamp": 1783255533773
+    "timestamp": 1798375456512
   },
   {
-    "id": "1783255527902",
-    "title": "©kiryoアプリ　ひと目の詰み筋５手詰② (2026/7/5)",
-    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰②",
+    "id": "1798375469370",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰②+ (2026/12/27)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰②+",
+    "clearUrl": "https://ais-pre-x5hnwaz6bcxstyuj6qxrfz-87151204104.asia-northeast1.run.app/complete?book=01",
     "problems": [
       {
         "id": 1,
@@ -6823,12 +6825,13 @@
         ]
       }
     ],
-    "timestamp": 1783255527902
+    "timestamp": 1798375469371
   },
   {
-    "id": "1783255522277",
-    "title": "©kiryoアプリ　ひと目の詰み筋５手詰③ (2026/7/5)",
-    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰③",
+    "id": "1798375446030",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰③+ (2026/12/27)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰③+",
+    "clearUrl": "https://ais-pre-x5hnwaz6bcxstyuj6qxrfz-87151204104.asia-northeast1.run.app/complete?book=01",
     "problems": [
       {
         "id": 2,
@@ -6886,6 +6889,32 @@
               "y": 1
             },
             "promote": false
+          }
+        ],
+        "branches": [
+          {
+            "id": "1798375160253",
+            "name": "変化1",
+            "moves": [
+              {
+                "to": {
+                  "x": 3,
+                  "y": 2
+                },
+                "piece": "GI"
+              },
+              {
+                "from": {
+                  "x": 3,
+                  "y": 1
+                },
+                "to": {
+                  "x": 4,
+                  "y": 2
+                },
+                "promote": false
+              }
+            ]
           }
         ]
       },
@@ -7251,7 +7280,52 @@
         "id": 9,
         "title": "問題８",
         "description": "【第 436 問】",
-        "initialSfen": "9/4Sk3/5npP1/4ps3/9/9/9/9/9 b GS2r2b3gs3n4l15p 1"
+        "initialSfen": "9/4Sk3/5npP1/4ps3/9/9/9/9/9 b 2GS2r2b3gs3n4l15p 1",
+        "solution": [
+          {
+            "to": {
+              "x": 5,
+              "y": 1
+            },
+            "piece": "GI"
+          },
+          {
+            "from": {
+              "x": 4,
+              "y": 2
+            },
+            "to": {
+              "x": 5,
+              "y": 2
+            },
+            "promote": false
+          },
+          {
+            "to": {
+              "x": 6,
+              "y": 2
+            },
+            "piece": "KI"
+          },
+          {
+            "from": {
+              "x": 5,
+              "y": 2
+            },
+            "to": {
+              "x": 5,
+              "y": 3
+            },
+            "promote": false
+          },
+          {
+            "to": {
+              "x": 6,
+              "y": 3
+            },
+            "piece": "KI"
+          }
+        ]
       },
       {
         "id": 10,
@@ -10244,12 +10318,13 @@
         ]
       }
     ],
-    "timestamp": 1783255522277
+    "timestamp": 1798375446041
   },
   {
-    "id": "1783255444856",
-    "title": "©kiryoアプリ　ひと目の詰み筋５手詰④ (2026/7/5)",
-    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰④",
+    "id": "1798375738489",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰④+ (2026/12/27)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰④+",
+    "clearUrl": "https://ais-pre-x5hnwaz6bcxstyuj6qxrfz-87151204104.asia-northeast1.run.app/complete?book=01",
     "problems": [
       {
         "id": 2,
@@ -10310,7 +10385,56 @@
         "id": 3,
         "title": "問題２",
         "description": "【第 490 問】",
-        "initialSfen": "9/9/7r1/6S2/6k2/9/9/9/7P1 b 2Gr2b2g3s4n4l17p 1"
+        "initialSfen": "9/9/7R1/6S2/6k2/9/9/9/7P1 b 2Gr2b2g3s4n4l17p 1",
+        "solution": [
+          {
+            "to": {
+              "x": 4,
+              "y": 5
+            },
+            "piece": "KI"
+          },
+          {
+            "from": {
+              "x": 3,
+              "y": 5
+            },
+            "to": {
+              "x": 3,
+              "y": 6
+            },
+            "promote": false
+          },
+          {
+            "to": {
+              "x": 4,
+              "y": 6
+            },
+            "piece": "KI"
+          },
+          {
+            "from": {
+              "x": 3,
+              "y": 6
+            },
+            "to": {
+              "x": 3,
+              "y": 7
+            },
+            "promote": false
+          },
+          {
+            "from": {
+              "x": 2,
+              "y": 3
+            },
+            "to": {
+              "x": 2,
+              "y": 8
+            },
+            "promote": true
+          }
+        ]
       },
       {
         "id": 4,
@@ -13568,7 +13692,52 @@
         "id": 60,
         "title": "問題５９",
         "description": "【第 547 問】",
-        "initialSfen": "9/9/9/9/9/6n2/9/4G3s/5k3 b 2GL2r2bg3s3n3l18p 1"
+        "initialSfen": "9/9/9/9/9/6n2/9/4G3S/5k3 b 2GL2r2bg3s3n3l18p 1",
+        "solution": [
+          {
+            "to": {
+              "x": 5,
+              "y": 9
+            },
+            "piece": "KI"
+          },
+          {
+            "from": {
+              "x": 4,
+              "y": 9
+            },
+            "to": {
+              "x": 3,
+              "y": 8
+            },
+            "promote": false
+          },
+          {
+            "to": {
+              "x": 3,
+              "y": 9
+            },
+            "piece": "KY"
+          },
+          {
+            "from": {
+              "x": 3,
+              "y": 8
+            },
+            "to": {
+              "x": 3,
+              "y": 9
+            },
+            "promote": false
+          },
+          {
+            "to": {
+              "x": 2,
+              "y": 9
+            },
+            "piece": "KI"
+          }
+        ]
       },
       {
         "id": 61,
@@ -13644,6 +13813,6 @@
         ]
       }
     ],
-    "timestamp": 1783255444866
+    "timestamp": 1798375738489
   }
 ]

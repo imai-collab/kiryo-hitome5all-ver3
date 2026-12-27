@@ -1,0 +1,8 @@
+{
+  "name": "ひと目の詰み筋５手詰ver3",
+  "description": "AQUOS対応\n解答手順をはずれました",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

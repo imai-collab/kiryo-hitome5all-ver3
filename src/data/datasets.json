@@ -1,9 +1,9 @@
 [
   {
-    "id": "1798375456512",
-    "title": "©kiryoアプリ　ひと目の詰み筋５手詰①+ (2026/12/27)",
-    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰①+",
-    "clearUrl": "https://ais-pre-x5hnwaz6bcxstyuj6qxrfz-87151204104.asia-northeast1.run.app/complete?book=01",
+    "id": "1798440786970",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰①A+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰①A+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-1A",
     "problems": [
       {
         "id": 1,
@@ -1112,7 +1112,16 @@
             "promote": false
           }
         ]
-      },
+      }
+    ],
+    "timestamp": 1798440786970
+  },
+  {
+    "id": "1798441853054",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰①B+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰①B+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-1B",
+    "problems": [
       {
         "id": 21,
         "title": "第21問",
@@ -2250,7 +2259,16 @@
             "piece": "KE"
           }
         ]
-      },
+      }
+    ],
+    "timestamp": 1798441853054
+  },
+  {
+    "id": "1798441798790",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰①C+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰①C+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-1C",
+    "problems": [
       {
         "id": 41,
         "title": "第41問",
@@ -3356,13 +3374,13 @@
         ]
       }
     ],
-    "timestamp": 1798375456512
+    "timestamp": 1798441798790
   },
   {
-    "id": "1798375469370",
-    "title": "©kiryoアプリ　ひと目の詰み筋５手詰②+ (2026/12/27)",
-    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰②+",
-    "clearUrl": "https://ais-pre-x5hnwaz6bcxstyuj6qxrfz-87151204104.asia-northeast1.run.app/complete?book=01",
+    "id": "1798441657157",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰②A+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰②A+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-2A",
     "problems": [
       {
         "id": 1,
@@ -4493,7 +4511,16 @@
             "promote": false
           }
         ]
-      },
+      }
+    ],
+    "timestamp": 1798441657157
+  },
+  {
+    "id": "1798441575900",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰②B+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰②B+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-2B",
+    "problems": [
       {
         "id": 21,
         "title": "第21問",
@@ -5687,7 +5714,16 @@
             "piece": "KI"
           }
         ]
-      },
+      }
+    ],
+    "timestamp": 1798441575900
+  },
+  {
+    "id": "1798441503898",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰②C+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰②C+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-2C",
+    "problems": [
       {
         "id": 41,
         "title": "第41問",
@@ -6825,13 +6861,13 @@
         ]
       }
     ],
-    "timestamp": 1798375469371
+    "timestamp": 1798441503898
   },
   {
-    "id": "1798375446030",
-    "title": "©kiryoアプリ　ひと目の詰み筋５手詰③+ (2026/12/27)",
-    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰③+",
-    "clearUrl": "https://ais-pre-x5hnwaz6bcxstyuj6qxrfz-87151204104.asia-northeast1.run.app/complete?book=01",
+    "id": "1798441400638",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰③A+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰③A+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-3A",
     "problems": [
       {
         "id": 2,
@@ -8020,7 +8056,16 @@
             "promote": false
           }
         ]
-      },
+      }
+    ],
+    "timestamp": 1798441400638
+  },
+  {
+    "id": "1798441324820",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰③B+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰③B+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-3B",
+    "problems": [
       {
         "id": 22,
         "title": "問題２１",
@@ -9136,7 +9181,16 @@
             "piece": "KE"
           }
         ]
-      },
+      }
+    ],
+    "timestamp": 1798441324820
+  },
+  {
+    "id": "1798441281088",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰③C+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰③C+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-3C",
+    "problems": [
       {
         "id": 42,
         "title": "問題４１",
@@ -10318,13 +10372,13 @@
         ]
       }
     ],
-    "timestamp": 1798375446041
+    "timestamp": 1798441281088
   },
   {
-    "id": "1798375738489",
-    "title": "©kiryoアプリ　ひと目の詰み筋５手詰④+ (2026/12/27)",
-    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰④+",
-    "clearUrl": "https://ais-pre-x5hnwaz6bcxstyuj6qxrfz-87151204104.asia-northeast1.run.app/complete?book=01",
+    "id": "1798441163337",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰④A+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰④A+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-4A",
     "problems": [
       {
         "id": 2,
@@ -11419,7 +11473,16 @@
             "piece": "KI"
           }
         ]
-      },
+      }
+    ],
+    "timestamp": 1798441163337
+  },
+  {
+    "id": "1798441074566",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰④B+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰④B+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-4B",
+    "problems": [
       {
         "id": 22,
         "title": "問題２１",
@@ -12627,7 +12690,16 @@
             "promote": false
           }
         ]
-      },
+      }
+    ],
+    "timestamp": 1798441074566
+  },
+  {
+    "id": "1798441017766",
+    "title": "©kiryoアプリ　ひと目の詰み筋５手詰④C+ (2026/12/28)",
+    "appTitle": "©kiryoアプリ　ひと目の詰み筋５手詰④C+",
+    "clearUrl": "https://service-8830.ai.studio/complete?book=12-4C",
+    "problems": [
       {
         "id": 42,
         "title": "問題４１",
@@ -13813,6 +13885,6 @@
         ]
       }
     ],
-    "timestamp": 1798375738489
+    "timestamp": 1798441017766
   }
 ]

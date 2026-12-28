@@ -58,7 +58,22 @@ export default function App() {
   const [message, setMessage] = useState<string>('あなたの番（1手目）です。');
   const [showCorrectSplash, setShowCorrectSplash] = useState(false);
   const [confettiBurstId, setConfettiBurstId] = useState(0);
+  const [isAiThinking, setIsAiThinking] = useState(false);
   const correctSplashTimerRef = useRef<number | null>(null);
+  const aiMoveTimerRef = useRef<number | null>(null);
+  const aiMoveRafRef = useRef<number | null>(null);
+
+  const clearAiMoveTimer = useCallback(() => {
+    if (aiMoveRafRef.current !== null) {
+      window.cancelAnimationFrame(aiMoveRafRef.current);
+      aiMoveRafRef.current = null;
+    }
+    if (aiMoveTimerRef.current !== null) {
+      window.clearTimeout(aiMoveTimerRef.current);
+      aiMoveTimerRef.current = null;
+    }
+    setIsAiThinking(false);
+  }, []);
 
   const handleConfettiComplete = useCallback(() => {
     setConfettiBurstId(0);
@@ -89,6 +104,12 @@ export default function App() {
     return () => {
       if (correctSplashTimerRef.current !== null) {
         window.clearTimeout(correctSplashTimerRef.current);
+      }
+      if (aiMoveRafRef.current !== null) {
+        window.cancelAnimationFrame(aiMoveRafRef.current);
+      }
+      if (aiMoveTimerRef.current !== null) {
+        window.clearTimeout(aiMoveTimerRef.current);
       }
     };
   }, []);
@@ -1121,17 +1142,20 @@ SFEN形式の例: 7nl/1R3sk2/5pppp/9/9/9/9/9/9 b GS 1
       setPendingPromotionMove(null);
       setSfenHistory([newShogi.toSFENString ? newShogi.toSFENString(1) : '']);
       clearCelebration();
+      clearAiMoveTimer();
     } catch (e) {
       console.error("Game initialization error", e);
       setError("ゲームの初期化に失敗しました。");
     }
-  }, [currentProblem, clearCelebration]);
+  }, [currentProblem, clearCelebration, clearAiMoveTimer]);
 
   const handleChangeGoteMove = useCallback(() => {
     if (moveHistory.length === 0) return;
     const isSentesTurn = moveHistory.length % 2 === 0;
     
     if (!isSentesTurn) return;
+
+    clearAiMoveTimer();
 
     const newMoveHistory = [...moveHistory];
     const newSfenHistory = [...sfenHistory];
@@ -1156,7 +1180,7 @@ SFEN形式の例: 7nl/1R3sk2/5pppp/9/9/9/9/9/9 b GS 1
     setSelectedSquare(null);
     setSelectedHandPiece(null);
     setPendingPromotionMove(null);
-  }, [moveHistory, sfenHistory]);
+  }, [moveHistory, sfenHistory, clearAiMoveTimer]);
 
   useEffect(() => {
     resetGame();
@@ -1247,7 +1271,7 @@ SFEN形式の例: 7nl/1R3sk2/5pppp/9/9/9/9/9/9 b GS 1
       return;
     }
 
-    if (isGameOver || pendingPromotionMove || message === '相手が考えています...') return;
+    if (isGameOver || pendingPromotionMove || isAiThinking || message === '相手が考えています...') return;
 
     if (selectedHandPiece) {
       const to = { x, y };
@@ -1305,7 +1329,7 @@ SFEN形式の例: 7nl/1R3sk2/5pppp/9/9/9/9/9/9 b GS 1
 
   const handleHandClick = (piece: string, color: Color) => {
     const turnColor = isGoteManualEntry ? Color.White : Color.Black;
-    if (isGameOver || color !== turnColor || message === '相手が考えています...') return;
+    if (isGameOver || isAiThinking || color !== turnColor || message === '相手が考えています...') return;
     setSelectedSquare(null);
     setSelectedHandPiece({ piece, color });
   };
@@ -1433,59 +1457,66 @@ SFEN形式の例: 7nl/1R3sk2/5pppp/9/9/9/9/9/9 b GS 1
       }
     }
     
-    setTimeout(() => {
-      let goteMoveToPlay: Move | null = null;
+    clearAiMoveTimer();
+    setIsAiThinking(true);
+    aiMoveRafRef.current = window.requestAnimationFrame(() => {
+      aiMoveRafRef.current = null;
+      aiMoveTimerRef.current = window.setTimeout(() => {
+        aiMoveTimerRef.current = null;
+        let goteMoveToPlay: Move | null = null;
 
-      if (solutionGoteMove) {
-        const legalGoteMoves = getLegalMoves(nextShogi, Color.White);
-        const isLegal = legalGoteMoves.some(m => isSameMove(m, solutionGoteMove));
-        if (isLegal) {
-          goteMoveToPlay = solutionGoteMove;
+        if (solutionGoteMove) {
+          const legalGoteMoves = getLegalMoves(nextShogi, Color.White);
+          const isLegal = legalGoteMoves.some(m => isSameMove(m, solutionGoteMove));
+          if (isLegal) {
+            goteMoveToPlay = solutionGoteMove;
+          }
         }
-      }
 
-      if (!goteMoveToPlay) {
-        const defenderRes = findBestDefenderMove(nextShogi, 6, solvedAiMovesMap, preferredAiMovesMap);
-        goteMoveToPlay = defenderRes.bestMove;
-      }
-      
-      if (goteMoveToPlay) {
-        applyMoveToShogi(nextShogi, goteMoveToPlay);
-        const afterGoteSfen = nextShogi.toSFENString(1);
-        setSfenHistory(prev => [...prev, afterGoteSfen]);
-        setMoveHistory(prev => [...prev, goteMoveToPlay!]);
+        if (!goteMoveToPlay) {
+          const defenderRes = findBestDefenderMove(nextShogi, 6, solvedAiMovesMap, preferredAiMovesMap);
+          goteMoveToPlay = defenderRes.bestMove;
+        }
         
-        const blackMoves = getLegalMoves(nextShogi, Color.Black);
-        if (blackMoves.length === 0) {
-          setIsGameOver(true);
-          setMessage('指す手がありません。失敗です。');
-        } else {
-          const nextMoveCount = currentSenteHistory.length + 2;
-          if (hasRegisteredSolution && !isSolutionMatch) {
-            setMessage('解答手順をはずれました');
-          } else if (isBranchMove) {
-            setMessage(`あなたの番（${nextMoveCount}手目）です。（不詰みの手順です）`);
+        if (goteMoveToPlay) {
+          applyMoveToShogi(nextShogi, goteMoveToPlay);
+          const afterGoteSfen = nextShogi.toSFENString(1);
+          setSfenHistory(prev => [...prev, afterGoteSfen]);
+          setMoveHistory(prev => [...prev, goteMoveToPlay!]);
+          
+          const blackMoves = getLegalMoves(nextShogi, Color.Black);
+          if (blackMoves.length === 0) {
+            setIsGameOver(true);
+            setMessage('指す手がありません。失敗です。');
           } else {
-            setMessage(`あなたの番（${nextMoveCount}手目）です。`);
+            const nextMoveCount = currentSenteHistory.length + 2;
+            if (hasRegisteredSolution && !isSolutionMatch) {
+              setMessage('解答手順をはずれました');
+            } else if (isBranchMove) {
+              setMessage(`あなたの番（${nextMoveCount}手目）です。（不詰みの手順です）`);
+            } else {
+              setMessage(`あなたの番（${nextMoveCount}手目）です。`);
+            }
           }
+          setShogi(cloneShogi(nextShogi));
+        } else {
+          setIsGameOver(true);
+          setMessage('CORRECT');
+          setPreferredAiMovesMap({});
+          setSolvedProblems(prev => Array.from(new Set([...prev, currentProblem.id])));
+          setSolvedAiMovesMap(prev => {
+            const newMap = { ...prev };
+            for (let i = 1; i < currentSenteHistory.length; i += 2) {
+              const sfen = sfenHistory[i];
+              if (sfen) newMap[sfen] = [...(newMap[sfen] || []), currentSenteHistory[i]];
+            }
+            return newMap;
+          });
+          triggerCorrectCelebration();
         }
-        setShogi(cloneShogi(nextShogi));
-      } else {
-        setIsGameOver(true);
-        setMessage('CORRECT');
-        setPreferredAiMovesMap({});
-        setSolvedProblems(prev => Array.from(new Set([...prev, currentProblem.id])));
-        setSolvedAiMovesMap(prev => {
-          const newMap = { ...prev };
-          for (let i = 1; i < currentSenteHistory.length; i += 2) {
-            const sfen = sfenHistory[i];
-            if (sfen) newMap[sfen] = [...(newMap[sfen] || []), currentSenteHistory[i]];
-          }
-          return newMap;
-        });
-        triggerCorrectCelebration();
-      }
-    }, 10);
+        setIsAiThinking(false);
+      }, 450);
+    });
   };
 
   const handleRegisterSolutionClick = () => {
@@ -1562,6 +1593,7 @@ SFEN形式の例: 7nl/1R3sk2/5pppp/9/9/9/9/9/9 b GS 1
 
   const handleLoadMovesOntoBoard = (movesToLoad: Move[], label: string) => {
     if (!movesToLoad || movesToLoad.length === 0) return;
+    clearAiMoveTimer();
     const newShogi = new Shogi();
     let initialSfen = currentProblem.initialSfen;
     if (initialSfen.includes(' w ')) initialSfen = initialSfen.replace(' w ', ' b ');

@@ -1515,7 +1515,7 @@ SFEN形式の例: 7nl/1R3sk2/5pppp/9/9/9/9/9/9 b GS 1
           triggerCorrectCelebration();
         }
         setIsAiThinking(false);
-      }, 450);
+      }, 200);
     });
   };
 
